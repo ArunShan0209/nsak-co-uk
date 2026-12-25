@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>NSAK — Arun Kumar Shanmugam | Neon CV & Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0618; --bg2:#160a33;
+    --ink:#ffffff; --muted:#cdc4ff; --muted2:#a99bdb;
+    --card:#17102e; --card2:#1f1540;
+    --line:rgba(255,255,255,.14);
+    --pink:#ff2ea6; --cyan:#00e5ff; --lime:#b6ff2e; --yellow:#ffd60a; --violet:#8b5cf6; --orange:#ff6b35;
+    --radius:22px;
+    --depth:26px;
+    --rx: -6deg; --ry: 10deg;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f3efff; --bg2:#ffe6f7;
+      --ink:#180b33; --muted:#4a3a7a; --muted2:#6b5a9e;
+      --card:#ffffff; --card2:#f6f1ff;
+      --line:rgba(24,11,51,.12);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Outfit",system-ui,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(700px 420px at 8% -5%, rgba(255,46,166,.45), transparent 60%),
+      radial-gradient(700px 500px at 95% 10%, rgba(0,229,255,.38), transparent 60%),
+      radial-gradient(600px 500px at 50% 110%, rgba(182,255,46,.22), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100vh; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 18px 56px}
+
+  /* top bar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(127,90,240,.14);font-weight:700;font-size:.86rem;letter-spacing:.02em}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(182,255,46,.18),0 0 18px var(--lime)}
+  .avail{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--muted)}
+
+  /* 3D stage */
+  .stage{perspective:1200px;margin-top:22px}
+  .hero3d{
+    position:relative; transform-style:preserve-3d;
+    transform:rotateX(var(--rx)) rotateY(var(--ry));
+    transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .hero-card{
+    position:relative;border-radius:28px;padding:28px 24px 24px;overflow:hidden;
+    background:linear-gradient(135deg, rgba(255,46,166,.92), rgba(139,92,246,.92) 38%, rgba(0,140,255,.92) 72%, rgba(0,229,255,.9));
+    color:#fff; box-shadow:0 30px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.22) inset;
+  }
+  .hero-card::after{content:"";position:absolute;inset:0;background:radial-gradient(500px 220px at 20% 0%,rgba(255,255,255,.35),transparent 55%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:start;position:relative;z-index:1}
+  @media(max-width:700px){.hero-grid{grid-template-columns:1fr}}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;opacity:.95}
+  h1{font-family:"Unbounded",sans-serif;line-height:.95;margin:12px 0 10px;font-size:clamp(2.3rem,7vw,4.6rem);letter-spacing:-.02em}
+  h1 span{display:block;background:linear-gradient(90deg,#fff,#ffe600,#b6ff2e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .handle{font-weight:800;font-size:1.05rem}
+  .roles{margin-top:14px;font-size:1.06rem;line-height:1.5;max-width:34rem;font-weight:600}
+  .roles b{background:#0b0618;color:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  @media(prefers-color-scheme:light){.roles b{background:#180b33}}
+
+  .avatar{
+    transform:translateZ(calc(var(--depth)*1.4));
+    justify-self:end;width:172px;height:172px;border-radius:28px;position:relative;
+    background:#0d0720;border:2px solid rgba(255,255,255,.7);
+    display:grid;place-items:center;box-shadow:18px 22px 0 rgba(0,0,0,.28);
+  }
+  @media(max-width:700px){.avatar{justify-self:start;width:132px;height:132px}}
+  .avatar strong{font-family:"Unbounded",sans-serif;font-size:2rem;background:linear-gradient(90deg,var(--pink),var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .avatar small{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.14em;color:#cdc4ff}
+  .orb{position:absolute;border-radius:50%;filter:blur(.2px)}
+  .orb1{width:54px;height:54px;background:var(--yellow);top:-18px;right:-14px;box-shadow:0 0 30px var(--yellow)}
+  .orb2{width:28px;height:28px;background:var(--lime);bottom:-10px;left:-10px;box-shadow:0 0 24px var(--lime)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;position:relative;z-index:1}
+  .chip{transform:translateZ(var(--depth));padding:10px 13px;border-radius:999px;background:rgba(11,6,24,.88);border:1px solid rgba(255,255,255,.35);font-weight:700;font-size:.9rem;color:#fff}
+  .chip:nth-child(2){background:var(--lime);color:#101600;border-color:transparent}
+  .chip:nth-child(3){background:var(--yellow);color:#221a00;border-color:transparent}
+  .chip:nth-child(4){background:#fff;color:#180b33;border-color:transparent}
+
+  .cta-row{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px;position:relative;z-index:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:14px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:.98rem;min-height:48px}
+  .btn-dark{background:#0b0618;color:#fff;box-shadow:6px 6px 0 rgba(255,255,255,.85)}
+  .btn-light{background:#fff;color:#180b33;box-shadow:6px 6px 0 rgba(11,6,24,.85)}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.6);backdrop-filter:blur(6px)}
+
+  /* controls */
+  .controls{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+  .controls span{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cbtn{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font-weight:700;cursor:pointer}
+  .cbtn.active{background:var(--pink);color:#fff;border-color:transparent;box-shadow:0 0 18px rgba(255,46,166,.55)}
+  .controls input[type=range]{accent-color:var(--cyan);width:130px;height:44px}
+  .toggle{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .toggle label{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:.88rem;cursor:pointer;min-height:44px}
+  .toggle input{width:18px;height:18px;accent-color:var(--pink)}
+
+  /* marquee */
+  .marquee{margin:22px 0 0;overflow:hidden;border-block:2px solid var(--ink);background:var(--lime);color:#101600;transform:rotate(-1deg)}
+  .marquee div{display:flex;gap:28px;white-space:nowrap;padding:10px 0;font-family:"Unbounded",sans-serif;font-size:.86rem;font-weight:700;animation:scroll 18s linear infinite;width:max-content}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee div{animation:none}.floaty{animation:none!important}}
+
+  /* sections */
+  .section{margin-top:34px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .sec-head h2{font-family:"Unbounded",sans-serif;font-size:clamp(1.35rem,3.5vw,1.9rem);margin:0;line-height:1.1}
+  .sec-head p{margin:0;color:var(--muted);font-weight:600}
+  .num{font-family:"JetBrains Mono",monospace;background:var(--ink);color:var(--bg);padding:5px 9px;border-radius:8px;font-size:.8rem}
+
+  .links{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:640px){.links{grid-template-columns:1fr}}
+  .link-card{
+    display:flex;gap:15px;align-items:center;text-decoration:none;padding:18px;border-radius:var(--radius);
+    background:var(--card);border:1.5px solid var(--line);position:relative;overflow:hidden;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .link-card:hover{transform:translateY(-4px) rotate(-.4deg)}
+  .link-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--accent)}
+  .icon{flex:0 0 52px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.35rem;background:color-mix(in srgb, var(--accent) 18%, transparent);border:1.5px solid var(--accent)}
+  .link-card h3{margin:0 0 3px;font-size:1.05rem}
+  .link-card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.4;word-break:break-word}
+  .arrow{margin-left:auto;font-size:1.3rem;font-weight:900;color:var(--accent)}
+  .pink{--accent:var(--pink)} .cyan{--accent:var(--cyan)} .lime{--accent:var(--lime)} .yellow{--accent:var(--yellow)}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.grid3{grid-template-columns:1fr}}
+  .scene{border-radius:var(--radius);padding:20px;background:var(--card);border:1.5px solid var(--line);position:relative;transform-style:preserve-3d}
+  .scene:hover{transform:translateY(-5px)}
+  .scene{transition:transform .18s ease}
+  .scene .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;padding:6px 8px;border-radius:999px;color:#0b0618;font-weight:800}
+  .scene h3{margin:12px 0 7px;font-size:1.12rem;line-height:1.25}
+  .scene p{margin:0;color:var(--muted);line-height:1.55;font-size:.96rem}
+  .t-pink{background:var(--pink);color:#fff!important}.t-cyan{background:var(--cyan)}.t-lime{background:var(--lime)}.t-yellow{background:var(--yellow)}
+
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .skill{padding:11px 14px;border-radius:999px;font-weight:800;border:2px solid var(--line);background:var(--card)}
+  .skill:nth-child(3n+1){border-color:var(--pink);box-shadow:0 0 14px rgba(255,46,166,.25)}
+  .skill:nth-child(3n+2){border-color:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.22)}
+  .skill:nth-child(3n){border-color:var(--lime);box-shadow:0 0 14px rgba(182,255,46,.20)}
+  .skill small{display:block;font-weight:600;color:var(--muted);font-size:.78rem;margin-top:1px}
+
+  .about{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+  @media(max-width:700px){.about{grid-template-columns:1fr}}
+  .panel{border-radius:var(--radius);padding:20px;background:var(--card);border:1.5px solid var(--line)}
+  .panel h3{margin:0 0 10px;font-size:1.08rem}
+  .panel p{margin:0;color:var(--muted);line-height:1.6}
+  .facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .facts li{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:.94rem}
+  .facts b{white-space:nowrap}.facts span{color:var(--muted);text-align:right}
+
+  .contact{margin-top:34px;border-radius:26px;padding:24px;background:linear-gradient(120deg,var(--yellow),var(--orange),var(--pink));color:#180b33;position:relative;overflow:hidden}
+  .contact h2{font-family:"Unbounded",sans-serif;margin:0 0 8px;font-size:clamp(1.4rem,4vw,2rem)}
+  .contact p{margin:0 0 16px;font-weight:600;max-width:38rem;line-height:1.5}
+  .contact .btn-dark{box-shadow:6px 6px 0 rgba(24,11,51,.9)}
+  footer{margin-top:22px;text-align:center;color:var(--muted2);font-size:.88rem;line-height:1.6}
+  .floaty{animation:floaty 5s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  body.no-float .floaty{animation:none}
+  body.no-3d .hero3d{transform:none!important}
+  body.no-3d .chip,body.no-3d .avatar{transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="badge"><span class="dot"></span> NSAK &nbsp;•&nbsp; Freelancer</div>
+    <div class="avail">VERSION 03 — NEON CREATIVE</div>
+  </div>
+
+  <!-- 3D HERO -->
+  <div class="stage" id="stage">
+    <div class="hero3d" id="hero3d">
+      <article class="hero-card" id="tiltCard">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">Arun Kumar Shanmugam — CV &amp; Links</div>
+            <h1>ARUN <span>NSAK</span></h1>
+            <div class="handle">@mr_nsak &nbsp;•&nbsp; Content Creator</div>
+            <p class="roles">Freelancer in <b>Digital Marketing</b>, <b>Business Development</b> &amp; <b>Business Analysis</b> — and CSE at Sainsbury's.</p>
+            <div class="cta-row">
+              <a class="btn btn-dark" href="https://pillers-profile.onrender.com" target="_blank" rel="noopener">↗ Boys Portfolio</a>
+              <a class="btn btn-light" href="mailto:shansivaarunsamy@gmail.com">✉ Email Me</a>
+              <a class="btn btn-ghost" href="https://www.instagram.com/mr_nsak" target="_blank" rel="noopener">◎ Instagram</a>
+            </div>
+          </div>
+          <div class="avatar floaty" aria-hidden="true">
+            <span class="orb orb1"></span><span class="orb orb2"></span>
+            <strong>NSAK</strong><small>CREATIVE • CV • LINKS</small>
+          </div>
+        </div>
+        <div class="chips" aria-label="Highlights">
+          <span class="chip">⚡ Digital Marketing</span>
+          <span class="chip">📈 Business Growth</span>
+          <span class="chip">📊 Data &amp; Analysis</span>
+          <span class="chip">🎬 Reels &amp; Content</span>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls" aria-label="3D controls">
+    <span>3D View</span>
+    <button class="cbtn" data-view="front" type="button">Front</button>
+    <button class="cbtn active" data-view="hero" type="button">Hero</button>
+    <button class="cbtn" data-view="left" type="button">Left</button>
+    <button class="cbtn" data-view="right" type="button">Right</button>
+    <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem">Depth
+      <input id="depth" type="range" min="0" max="52" value="26" aria-label="3D depth">
+    </label>
+    <div class="toggle">
+      <label><input type="checkbox" id="toggle3d" checked> 3D</label>
+      <label><input type="checkbox" id="toggleFloat" checked> Float</label>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div>
+    <span>DIGITAL MARKETING ✦ BUSINESS DEVELOPMENT ✦ BUSINESS ANALYSIS ✦ CONTENT CREATOR ✦ NSAK ✦&nbsp;</span>
+    <span>DIGITAL MARKETING ✦ BUSINESS DEVELOPMENT ✦ BUSINESS ANALYSIS ✦ CONTENT CREATOR ✦ NSAK ✦&nbsp;</span>
+  </div></div>
+
+  <!-- LINKS -->
+  <section class="section" id="links">
+    <div class="sec-head"><span class="num">01</span><h2>All my links</h2><p>Tap one — everything in one place</p></div>
+    <div class="links">
+      <a class="link-card pink" href="https://pillers-profile.onrender.com" target="_blank" rel="noopener">
+        <span class="icon">💼</span><span><h3>Boys Portfolio</h3><p>pillers-profile.onrender.com</p></span><span class="arrow">→</span>
+      </a>
+      <a class="link-card cyan" href="https://www.instagram.com/mr_nsak" target="_blank" rel="noopener">
+        <span class="icon">📸</span><span><h3>Instagram — Personal</h3><p>@mr_nsak — posts, reels &amp; stories</p></span><span class="arrow">→</span>
+      </a>
+      <a class="link-card lime" href="https://www.instagram.com/arun_s_aimedia" target="_blank" rel="noopener">
+        <span class="icon">🤖</span><span><h3>Instagram — AI Media</h3><p>@arun_s_aimedia — AI news &amp; business content I manage</p></span><span class="arrow">→</span>
+      </a>
+      <a class="link-card yellow" href="mailto:shansivaarunsamy@gmail.com">
+        <span class="icon">✉️</span><span><h3>Email — DM for work</h3><p>shansivaarunsamy@gmail.com</p></span><span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section">
+    <div class="sec-head"><span class="num">02</span><h2>Experience</h2><p>What I do, in colour</p></div>
+    <div class="grid3">
+      <article class="scene">
+        <span class="tag t-pink">FREELANCE</span>
+        <h3>Digital Marketing, Business Development &amp; Business Analysis</h3>
+        <p>Helping businesses grow online — marketing ideas, business development, and clear analysis that turns numbers into next steps.</p>
+      </article>
+      <article class="scene">
+        <span class="tag t-cyan">DAY JOB</span>
+        <h3>CSE — Sainsbury's</h3>
+        <p>Customer service experience on the shop floor: serving customers, solving problems fast, and keeping service friendly every shift.</p>
+      </article>
+      <article class="scene">
+        <span class="tag t-lime">CREATOR</span>
+        <h3>Content Creator — @mr_nsak &amp; @arun_s_aimedia</h3>
+        <p>Creating varied content and managing an AI news &amp; business page — built for followers, views, shares and real conversations.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS + ABOUT -->
+  <section class="section">
+    <div class="sec-head"><span class="num">03</span><h2>Skills</h2><p>Tools I use &amp; skills I'm building</p></div>
+    <div class="skills">
+      <span class="skill">Digital Marketing<small>Organic Instagram growth</small></span>
+      <span class="skill">Business Development<small>Ideas → action plans</small></span>
+      <span class="skill">Business Analysis<small>Retail &amp; business data</small></span>
+      <span class="skill">Content Creation<small>Reels, posts &amp; stories</small></span>
+      <span class="skill">Excel<small>Cleaning, formulas &amp; dashboards</small></span>
+      <span class="skill">SQL &amp; Python<small>Currently learning &amp; practising</small></span>
+      <span class="skill">CapCut Editing<small>Short-form video</small></span>
+      <span class="skill">Customer Service<small>Sainsbury's CSE</small></span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="num">04</span><h2>About me</h2></div>
+    <div class="about">
+      <div class="panel">
+        <h3>Freelancer first — simple and direct</h3>
+        <p>I'm Arun Kumar Shanmugam — NSAK. I work as a CSE at Sainsbury's, freelance in digital marketing, business development and business analysis, and create content as @mr_nsak while managing @arun_s_aimedia for AI news and business content. I'm building my analysis skills in Excel, SQL and Python, step by step.</p>
+      </div>
+      <div class="panel">
+        <ul class="facts">
+          <li><b>Name</b><span>Arun Kumar Shanmugam</span></li>
+          <li><b>Known as</b><span>NSAK</span></li>
+          <li><b>Role</b><span>CSE @ Sainsbury's</span></li>
+          <li><b>Freelance</b><span>Marketing • BD • Analysis</span></li>
+          <li><b>Instagram</b><span>@mr_nsak</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <h2>Let's work together →</h2>
+    <p>Need help with marketing, growing a business, or understanding your numbers? Message me — I reply on Instagram and email.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:11px">
+      <a class="btn btn-dark" href="mailto:shansivaarunsamy@gmail.com">✉ shansivaarunsamy@gmail.com</a>
+      <a class="btn btn-light" href="https://www.instagram.com/mr_nsak" target="_blank" rel="noopener">◎ DM @mr_nsak</a>
+    </div>
+  </section>
+
+  <footer>NSAK — Arun Kumar Shanmugam • @mr_nsak • @arun_s_aimedia<br>Digital Marketing • Business Development • Business Analysis</footer>
+</div>
+
+<script>
+(function(){
+  var hero = document.getElementById('hero3d');
+  var card = document.getElementById('tiltCard');
+  var stage = document.getElementById('stage');
+  var depthInput = document.getElementById('depth');
+  var toggle3d = document.getElementById('toggle3d');
+  var toggleFloat = document.getElementById('toggleFloat');
+  var views = {
+    front:{rx:'0deg', ry:'0deg'},
+    hero:{rx:'-6deg', ry:'10deg'},
+    left:{rx:'-4deg', ry:'-18deg'},
+    right:{rx:'-4deg', ry:'18deg'}
+  };
+  function setView(name){
+    var v = views[name] || views.hero;
+    document.documentElement.style.setProperty('--rx', v.rx);
+    document.documentElement.style.setProperty('--ry', v.ry);
+    document.querySelectorAll('[data-view]').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-view')===name);
+    });
+  }
+  document.querySelectorAll('[data-view]').forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); });
+  });
+  depthInput.addEventListener('input', function(){
+    document.documentElement.style.setProperty('--depth', depthInput.value + 'px');
+  });
+  toggle3d.addEventListener('change', function(){
+    document.body.classList.toggle('no-3d', !toggle3d.checked);
+  });
+  toggleFloat.addEventListener('change', function(){
+    document.body.classList.toggle('no-float', !toggleFloat.checked);
+  });
+
+  // Pointer tilt — mouse + touch drag on the hero
+  var dragging=false, startX=0, startY=0, baseRy=10, baseRx=-6;
+  function apply(rx, ry){
+    document.documentElement.style.setProperty('--rx', rx+'deg');
+    document.documentElement.style.setProperty('--ry', ry+'deg');
+  }
+  card.addEventListener('pointerdown', function(e){
+    if(e.target.closest('a')) return;
+    dragging=true; startX=e.clientX; startY=e.clientY;
+    card.setPointerCapture(e.pointerId);
+  });
+  card.addEventListener('pointermove', function(e){
+    if(!dragging || !toggle3d.checked) return;
+    var dx=e.clientX-startX, dy=e.clientY-startY;
+    apply(Math.max(-16, Math.min(10, baseRx - dy*0.08)), Math.max(-24, Math.min(24, baseRy + dx*0.12)));
+  });
+  function endDrag(e){
+    if(!dragging) return; dragging=false;
+    var dx=e.clientX-startX, dy=e.clientY-startY;
+    baseRy=Math.max(-24, Math.min(24, baseRy + dx*0.12));
+    baseRx=Math.max(-16, Math.min(10, baseRx - dy*0.08));
+  }
+  card.addEventListener('pointerup', endDrag);
+  card.addEventListener('pointercancel', function(){ dragging=false; });
+})();
+</script>
+</body>
+</html>
